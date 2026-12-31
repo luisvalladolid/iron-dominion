@@ -1,8 +1,9 @@
 # Agila Strength
 
 Agila Strength (first called Iron Dominion) is a kettlebell workout tracker and BJJ rounds timer.
-The address, storage keys and event names keep the old name on purpose: changing them would
-break sign-in links and saved workouts. The shown name is plain text in the four HTML pages,
+It lives at https://agila-strength.netlify.app. The first address, https://iron-dominion.netlify.app,
+forwards there and hands over the data saved in the browser, which `moved.js` takes in. Storage
+keys and event names keep the old name on purpose: changing them would lose saved workouts. The shown name is plain text in the four HTML pages,
 `site.webmanifest` and the logbook file name in `train.mjs`.
 Athletes use Netlify Identity to sign in and securely sync completed workout
 history between devices. The current release also contains the local-only
