@@ -52,13 +52,15 @@ the target project connected to `luisvalladolid/iron-dominion`, production branc
 `main`, for each push to create a deployment automatically. The publish directory
 is `.` as declared in `netlify.toml`; leave the build command blank.
 
-Deployment wiring checked on November 12, 2026:
+Deployment wiring checked on December 31, 2026:
 
 - `iron-dominion-staging` builds from this repository's `main` branch and is
   protected by team sign-in.
-- `iron-dominion` still publishes an older uploaded build. Connect that existing
-  project under **Project configuration → Build & deploy → Continuous
-  deployment → Link repository** to enable automatic production releases.
+- `agila-strength` is the live site, with its accounts and database. It is not
+  connected to this repository, so each release is published to it separately.
+- `iron-dominion` only forwards visitors from the first address to the live one.
+  Never publish the site to it: that would replace the forwarding page, and
+  people would lose the way to their saved workouts.
 
 Verify that the published Netlify deploy's commit matches the intended GitHub
 commit. Pushing this repository does not update an unconnected upload-only
