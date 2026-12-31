@@ -77,9 +77,9 @@ test("old history survives the upgrade and keeps its old names", () => {
 
 test("a session left open on the old site is saved, not lost", () => {
   const now = Date.parse("2026-12-31T10:00:00Z");
-  const s = migrateState({ day: "A", startedAt: now - 1200000, runSince: now - 1200000, elapsedBefore: 0, checked: { "0-0": true, "0-1": true, "1-0": false }, history: [] }, { now, id: () => "id" });
+  const s = migrateState({ day: "A", startedAt: now - 1200000, runSince: now - 1200000, elapsedBefore: 0, checked: { "1-0": true, "1-1": true, "0-0": false }, history: [] }, { now, id: () => "id" });
   assert.equal(s.history.length, 1);
-  assert.equal(s.history[0].completed, 2); assert.equal(s.history[0].kettlebellReps, 40); assert.equal(s.history[0].ms, 1200000);
+  assert.equal(s.history[0].completed, 2); assert.equal(s.history[0].kettlebellReps, 20); assert.equal(s.history[0].ms, 1200000);
   assert.equal(s.startedAt, null);
 });
 
