@@ -14,7 +14,7 @@ export const BELL_KG = 10;
 
 export const SESSIONS = {
   A: { name: 'Strength', day: 'Monday', intent: 'Slow, heavy reps for the whole body. Rest fully and make every rep count.' },
-  B: { name: 'Cardio', day: 'Wednesday', intent: 'Snatches on the clock, then push-ups every minute. Hold the same pace from start to finish.' },
+  B: { name: 'Cardio', day: 'Wednesday', intent: 'Snatches on the clock, then push-ups and squats every minute. Hold the same pace from start to finish.' },
   C: { name: 'Combat', day: 'Friday', intent: 'Match-length rounds. Keep moving for the whole round, then recover for two minutes.' },
   D: { name: 'Easy', day: 'Optional', optional: true, intent: 'Easy cardio that builds your base and helps you recover. Skip it if you are worn out.' },
 };
@@ -57,20 +57,22 @@ export const LADDERS = {
 };
 
 const row = (...v) => (week) => v[week - 1];
+// Every session runs at least 30 minutes, warm-up included. Lighter weeks get there with easy work, not extra hard work.
 const DOSE = {
   //         week 1   2   3   4*  5   6   7   8*  9  10  11  12*   (* lighter, with the test)
   getup: row(5, 5, 5, 3, 5, 5, 5, 3, 5, 5, 5, 3),
   sets: row(5, 5, 5, 3, 5, 5, 5, 3, 5, 5, 5, 3),
   push: row(8, 9, 10, 8, 10, 11, 12, 8, 12, 13, 14, 8),
-  rowSets: row(4, 4, 4, 2, 4, 4, 4, 2, 4, 4, 4, 2),
+  rowSets: row(4, 4, 4, 3, 4, 4, 4, 3, 4, 4, 4, 3),
   row: row(10, 11, 12, 10, 12, 13, 14, 10, 14, 15, 16, 10),
   pull: row(5, 5, 6, 4, 5, 6, 6, 4, 6, 6, 7, 4),
-  squatSets: row(4, 4, 4, 2, 4, 4, 4, 2, 4, 4, 4, 2),
+  squatSets: row(4, 4, 4, 3, 4, 4, 4, 3, 4, 4, 4, 3),
   squat: row(8, 9, 10, 8, 9, 10, 11, 8, 10, 11, 12, 8),
   snatch: row(10, 12, 14, 0, 15, 16, 18, 0, 20, 20, 20, 0), // minutes of 15 on, 15 off
   density: row([8, 10], [8, 11], [8, 12], [5, 8], [8, 12], [8, 13], [8, 14], [5, 8], [10, 13], [10, 14], [10, 15], [5, 8]),
-  rounds: row([3, 5], [3, 5], [3, 6], [2, 5], [3, 6], [3, 6], [3, 7], [2, 5], [3, 7], [3, 8], [3, 8], [2, 5]),
-  easy: row(30, 30, 35, 25, 35, 35, 40, 25, 40, 40, 45, 25),
+  squats: row([6, 10], [6, 11], [6, 12], 0, [6, 12], [6, 13], [6, 14], 0, [6, 14], [6, 15], [6, 16], 0),
+  rounds: row([4, 5], [4, 5], [4, 6], [3, 5], [4, 6], [4, 6], [4, 7], [3, 5], [4, 7], [4, 7], [4, 8], [3, 5]),
+  easy: row(30, 30, 35, 30, 35, 35, 40, 30, 40, 40, 45, 30),
 };
 const CIRCUIT = '10 snatches per arm, 10 push-ups, 10 squats, 5 sprawls, 1 get-up per side';
 
@@ -86,6 +88,8 @@ export function buildSession(code, week, ctx = {}) {
   const w = clamp(Math.round(Number(week) || 1), 1, WEEKS), levels = ctx.levels || {}, items = [];
   const add = (item) => items.push({ kb: 0, work: 30, rest: 90, cues: [], ...item });
   const warm = (cues) => add({ name: 'Warm-up', sets: 1, target: '5 minutes', timer: { mode: 'single', pips: 1, seconds: 300, label: 'Warm-up' }, cues });
+
+  const flow = (m) => add({ name: 'Easy shadow wrestling', how: 'Stance, level changes, sprawls and stand-ups at a relaxed pace. You should be able to talk.', sets: 1, target: `${m} minutes, easy`, timer: { mode: 'single', pips: 1, seconds: m * 60, label: 'Easy pace' }, cues: ['This is recovery, so stay loose', 'Walking is fine if you are tired'] });
 
   if (code === 'A') {
     warm(['Bell circles around your head, 8 each way', 'Hip hinges holding the bell, 10', 'Easy push-ups, 10', 'Bodyweight squats, 10']);
@@ -106,10 +110,14 @@ export function buildSession(code, week, ctx = {}) {
       add({ name: TEST.name, test: TEST.key, how: 'Do as many snatches as you can in 10 minutes. Switch arms or put the bell down whenever you like.', sets: 10, target: '10 minutes, as many as you can', pipName: 'Minute', timer: { mode: 'minutes', pips: 10, label: 'Snatch', sub: 'Steady pace' }, cues: ['Start slower than you want to', 'Every rep stops overhead with a straight arm', 'Count out loud, then type your total below'] });
     }
     add({ name: 'Push-ups every minute', how: `Do ${reps} push-ups at the start of every minute. The rest of the minute is your rest.`, sets: m, target: `${m} minutes, ${reps} every minute`, pipName: 'Minute', timer: { mode: 'minutes', pips: m, label: 'Push-ups', sub: `${reps} reps, then rest` }, cues: ['Chest to the floor every rep', 'If you miss the number, drop by 2 and keep going'] });
+    const squats = DOSE.squats(w);
+    if (squats) add({ name: 'Goblet squats every minute', how: `Hold the bell at your chest. Do ${squats[1]} squats at the start of every minute. The rest of the minute is your rest.`, sets: squats[0], target: `${squats[0]} minutes, ${squats[1]} every minute`, pipName: 'Minute', kb: squats[1], timer: { mode: 'minutes', pips: squats[0], label: 'Squats', sub: `${squats[1]} reps, then rest` }, cues: ['Heels down, chest up', 'If you miss the number, drop by 2 and keep going'] });
+    else flow(10);
   } else if (code === 'C') {
     warm(['Shadow wrestling, 2 minutes', 'Snatches, 10 easy per arm', 'Slow sprawls, 5']);
     const [r, m] = DOSE.rounds(w);
     add({ name: 'Combat rounds', how: 'Repeat this list without stopping until the round ends.', sets: r, target: `${r} rounds of ${m} minutes, 2 minutes rest`, pipName: 'Round', kb: Math.round(m / 2.3) * 22, circuit: CIRCUIT.split(', '), timer: { mode: 'rounds', pips: r, minutes: m, rest: 120 }, cues: ['Start at a pace you can hold in the last round', 'Breathe out hard on every snatch', ...(m >= 8 ? ['8 minutes is an adult brown belt match'] : [])] });
+    if (isTestWeek(w)) flow(5);
   } else {
     const m = DOSE.easy(w);
     add({ name: 'Easy cardio', how: 'Run, bike, walk or skip rope. You should be able to speak in full sentences the whole time.', sets: 1, target: `${m} minutes`, timer: { mode: 'single', pips: 1, seconds: m * 60, label: 'Easy pace' }, cues: ['If you are breathing hard, slow down', 'An easy flow roll counts'] });
@@ -156,12 +164,13 @@ export function segmentAt(list, sec) {
 
 export function weekNote(week) {
   const load = [0.55, 0.65, 0.78, 0.3, 0.72, 0.8, 0.9, 0.3, 0.9, 0.96, 1, 0.3][week - 1];
-  if (isTestWeek(week)) return { load, tag: 'Lighter week with a test', text: `fewer sets everywhere, and a 10-minute snatch test on ${SESSIONS.B.day}.` };
+  if (isTestWeek(week)) return { load, tag: 'Lighter week with a test', text: `less hard work, and a 10-minute snatch test on ${SESSIONS.B.day}.` };
   const [r, m] = DOSE.rounds(week);
   return { load, tag: '', text: `${DOSE.push(week)} slow push-ups a set, ${DOSE.snatch(week)} minutes of snatches, ${r} rounds of ${m} minutes.` };
 }
 
 export const METHOD = `<details><summary>How the program works</summary><div class="body">
+<p><strong>Every session is at least 30 minutes,</strong> warm-up included.</p>
 <p><strong>Each week adds a little.</strong> The numbers go up for three weeks, then the fourth week is lighter and has a 10-minute snatch test. Your test score sets the snatch pace for the next weeks.</p>
 <p><strong>If a move gets easy,</strong> tap Harder version. If your form breaks, tap Easier version. The site remembers your choice.</p>
 <p><strong>If you miss a day,</strong> do the next session when you can. Weeks only move forward when you say so.</p>
