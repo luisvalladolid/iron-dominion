@@ -171,10 +171,11 @@ export const METHOD = `<details><summary>How the program works</summary><div cla
 
 /* ---------- history ---------- */
 
+// The last plans on the old site, used to save a session that was still open during the upgrade.
 export const LEGACY = {
-  A: { name: 'Explosive Power', ex: [['Kettlebell Snatches', 5, '10 per arm'], ['Push-Ups', 4, '20 reps'], ['Bulgarian Split Squats', 4, '12 per leg'], ['Pull-Ups', 3, '10 reps'], ['Turkish Get-Ups', 3, '1 per arm'], ['One-Arm KB Rows', 4, '20 per arm']] },
+  A: { name: 'Explosive Power', ex: [['Turkish Get-Ups', 3, '3 per arm'], ['Kettlebell Snatches', 5, '5 per arm'], ['Push-Ups', 4, '15'], ['Bulgarian Split Squats', 3, '10 per leg'], ['One-Arm KB Rows', 4, '12 per arm'], ['Suitcase Carries', 3, '40 sec per side']] },
   B: { name: 'Functional Strength', ex: [['Turkish Get-Ups', 3, '1 per arm'], ['Single-Leg Romanian Deadlifts', 3, '10 per leg'], ['Pike Push-Ups', 3, '8–12'], ['One-Arm KB Rows', 4, '12 per arm'], ['Goblet Squats', 3, '15'], ['Side Planks', 3, '30 sec per side']] },
-  C: { name: 'Conditioning', ex: [['Kettlebell Snatches', 5, '10 per arm'], ['Push-Ups', 4, '20 reps'], ['Reverse Lunges', 3, '12 per leg'], ['Pull-Ups', 3, '10 reps'], ['Dead Bugs', 3, '10 per side']] },
+  C: { name: 'Conditioning', ex: [['Kettlebell Snatches', 5, '5 per arm'], ['Push-Ups', 5, '20'], ['Reverse Lunges', 3, '12 per leg'], ['One-Arm KB Rows', 4, '15 per arm'], ['Dead Bugs', 3, '10 per side']] },
   D: { name: 'Recovery & Mobility', ex: [['Light Turkish Get-Ups', 2, '1 per arm'], ['Bodyweight Squats', 2, '15'], ['Hip Mobility', 1, '5 min'], ['Thoracic Rotations', 2, '8 per side'], ['Easy Walk', 1, '15–20 min']] },
 };
 /** Old entries never stored a title, so their letter means the old plan. */
