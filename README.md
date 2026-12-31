@@ -1,6 +1,9 @@
-# IRON DOMINION
+# Agila Strength
 
-Iron Dominion is a kettlebell workout tracker and Dominion Rounds BJJ timer.
+Agila Strength (first called Iron Dominion) is a kettlebell workout tracker and BJJ rounds timer.
+The address, storage keys and event names keep the old name on purpose: changing them would
+break sign-in links and saved workouts. The shown name is plain text in the four HTML pages,
+`site.webmanifest` and the logbook file name in `train.mjs`.
 Athletes use Netlify Identity to sign in and securely sync completed workout
 history between devices. The current release also contains the local-only
 foundation for member profiles, gamification, challenges, leaderboards, premium
@@ -25,8 +28,8 @@ Then open `http://127.0.0.1:4173`.
   an optional Easy day. Every fourth week is lighter and has a 10-minute snatch test.
   The whole program lives in `program.mjs`; edit the `DOSE` table to change sets,
   reps or minutes.
-- Easier and harder versions of each strength move, and one timer that runs rests,
-  intervals and rounds and ticks off sets by itself.
+- Easier and harder versions of each strength move, and one clock that runs the whole session
+  from a single tap: sets, rests and the next move, with a ringside bell from `bell.js`.
 - Light and dark themes on every page. The site follows the device until the
   athlete picks one with the header button.
 - A phase-aware BJJ timer with round markers, presets, and full-screen controls.

@@ -23,7 +23,7 @@ test("public athlete projection keeps opt-in profiles anonymous to private field
   assert.deepEqual(athlete, { rank: 4, name: "Iron Fox", avatarUrl: null, level: 5, score: 250 });
   assert.equal(JSON.stringify(athlete).includes("private@example.com"), false);
   assert.equal(JSON.stringify(athlete).includes("internal-user-id"), false);
-  assert.equal(publicAthlete({ display_name: "Real Name", score: 1, rank: 1 }).name, "Dominion Athlete");
+  assert.equal(publicAthlete({ display_name: "Real Name", score: 1, rank: 1 }).name, "Agila Athlete");
 });
 
 test("weekly challenges are derived from validated private totals", () => {

@@ -1,5 +1,5 @@
 /**
- * The Iron Dominion program: 12 weeks, three whole-body days and an optional
+ * The Agila Strength program: 12 weeks, three whole-body days and an optional
  * easy day, with one 10 kg kettlebell and a chair. Pull-ups are
  * optional and never count toward finishing a session.
  *
@@ -14,7 +14,7 @@ export const BELL_KG = 10;
 
 export const SESSIONS = {
   A: { name: 'Strength', day: 'Monday', intent: 'Slow, heavy reps for the whole body. Rest fully and make every rep count.' },
-  B: { name: 'Cardio', day: 'Wednesday', intent: 'Snatches on the clock, then push-ups and squats every minute. Hold the same pace from start to finish.' },
+  B: { name: 'Cardio', day: 'Wednesday', intent: '15 seconds of work, 15 seconds of rest: snatches, then push-ups, then squats. Hold the same pace from start to finish.' },
   C: { name: 'Combat', day: 'Friday', intent: 'Match-length rounds. Keep moving for the whole round, then recover for two minutes.' },
   D: { name: 'Easy', day: 'Optional', optional: true, intent: 'Easy cardio that builds your base and helps you recover. Skip it if you are worn out.' },
 };
@@ -24,35 +24,35 @@ export const TEST = { key: 'snatch10', name: '10-minute snatch test', unit: 'sna
 export const BENCHMARKS = { [TEST.key]: TEST };
 export const isTestWeek = (week) => TEST.weeks.includes(week);
 
-/** When the bell stops being hard, the position gets harder instead. */
+/** When the bell stops being hard, the position gets harder instead. `sec` is the time one rep takes at the written tempo; it sets the clock for each set. */
 export const LADDERS = {
   getup: { start: 1, levels: [
-    { name: 'Turkish get-up', how: 'From the floor to standing and back down, smooth and controlled. Switch arms every rep, and start each set with the other arm.' },
-    { name: 'Bottoms-up get-up to the hand', how: 'Hold the bell upside down. Go from the floor to sitting on a straight arm, pause, and come back.' },
-    { name: 'Bottoms-up get-up', how: 'Hold the bell upside down all the way up and all the way down. If it tips, let it fall away from you.' },
+    { name: 'Turkish get-up', sec: 32, how: 'From the floor to standing and back down, smooth and controlled. Switch arms every rep, and start each set with the other arm.' },
+    { name: 'Bottoms-up get-up to the hand', sec: 18, how: 'Hold the bell upside down. Go from the floor to sitting on a straight arm, pause, and come back.' },
+    { name: 'Bottoms-up get-up', sec: 40, how: 'Hold the bell upside down all the way up and all the way down. If it tips, let it fall away from you.' },
   ] },
   push: { start: 2, levels: [
-    { name: 'Slow push-up', add: 2, how: 'Feet on the floor. Take 3 seconds down, pause for 1 second at the bottom, then push up fast.' },
-    { name: 'Slow push-up, feet on a chair', add: 0, how: 'Take 3 seconds down, pause for 1 second at the bottom, then push up fast. Put the chair against a wall.' },
-    { name: 'Slow push-up, feet on a table', add: -2, how: 'Feet higher than your hips, on something that will not slide. Same slow count.' },
-    { name: 'Slow push-up, one foot on a table', add: -3, how: 'Lift the other leg and keep your hips level. Swap legs every set.' },
+    { name: 'Slow push-up', sec: 5, add: 2, how: 'Feet on the floor. Take 3 seconds down, pause for 1 second at the bottom, then push up fast.' },
+    { name: 'Slow push-up, feet on a chair', sec: 5, add: 0, how: 'Take 3 seconds down, pause for 1 second at the bottom, then push up fast. Put the chair against a wall.' },
+    { name: 'Slow push-up, feet on a table', sec: 5, add: -2, how: 'Feet higher than your hips, on something that will not slide. Same slow count.' },
+    { name: 'Slow push-up, one foot on a table', sec: 5, add: -3, how: 'Lift the other leg and keep your hips level. Swap legs every set.' },
   ] },
   row: { start: 1, levels: [
-    { name: 'Slow one-arm row', add: 0, how: 'Free hand on a chair, back flat. Pull to your hip, squeeze for 2 seconds, then take 3 seconds down.' },
-    { name: 'Slow row from a plank', add: -2, how: 'Push-up position with your feet wide and one hand on the floor. Row with the other arm and keep your hips level.' },
-    { name: 'Slow row from a plank, feet together', add: -3, how: 'Same row with your feet together. Squeeze for 3 seconds at the top.' },
+    { name: 'Slow one-arm row', sec: 6, add: 0, how: 'Free hand on a chair, back flat. Pull to your hip, squeeze for 2 seconds, then take 3 seconds down.' },
+    { name: 'Slow row from a plank', sec: 6, add: -2, how: 'Push-up position with your feet wide and one hand on the floor. Row with the other arm and keep your hips level.' },
+    { name: 'Slow row from a plank, feet together', sec: 7, add: -3, how: 'Same row with your feet together. Squeeze for 3 seconds at the top.' },
   ] },
   pull: { start: 1, levels: [
-    { name: 'Strict pull-up', add: 1, how: 'Start from a dead hang and get your chin over the bar. No kick.' },
-    { name: 'Pull-up with the bell', add: 0, how: 'Hang the bell from a belt, or hook it over one foot with your toes pulled up.' },
-    { name: 'Pull-up with the bell, slow lower', add: -1, how: 'Pull up fast, then take 5 seconds to come down.' },
-    { name: 'Archer pull-up', add: -1, how: 'Wide grip. Pull toward one hand while the other arm straightens, and switch sides every rep.' },
+    { name: 'Strict pull-up', sec: 4, add: 1, how: 'Start from a dead hang and get your chin over the bar. No kick.' },
+    { name: 'Pull-up with the bell', sec: 4, add: 0, how: 'Hang the bell from a belt, or hook it over one foot with your toes pulled up.' },
+    { name: 'Pull-up with the bell, slow lower', sec: 7, add: -1, how: 'Pull up fast, then take 5 seconds to come down.' },
+    { name: 'Archer pull-up', sec: 6, add: -1, how: 'Wide grip. Pull toward one hand while the other arm straightens, and switch sides every rep.' },
   ] },
   squat: { start: 2, levels: [
-    { name: 'Split squat', add: 2, how: 'Both feet on the floor and the bell at your chest. Take 5 seconds down, then drive up.' },
-    { name: 'Split squat, back foot raised', add: 0, how: 'Back foot on a chair and the bell at your chest. Take 5 seconds down, then drive up.' },
-    { name: 'Split squat, back foot raised, with a pause', add: -1, how: 'Same 5 seconds down, then hold the bottom for 2 seconds before you drive up.' },
-    { name: 'Pistol squat', add: -3, how: 'One leg, full depth, with the bell held out in front of you for balance.' },
+    { name: 'Split squat', sec: 6, add: 2, how: 'Both feet on the floor and the bell at your chest. Take 5 seconds down, then drive up.' },
+    { name: 'Split squat, back foot raised', sec: 6, add: 0, how: 'Back foot on a chair and the bell at your chest. Take 5 seconds down, then drive up.' },
+    { name: 'Split squat, back foot raised, with a pause', sec: 8, add: -1, how: 'Same 5 seconds down, then hold the bottom for 2 seconds before you drive up.' },
+    { name: 'Pistol squat', sec: 5, add: -3, how: 'One leg, full depth, with the bell held out in front of you for balance.' },
   ] },
 };
 
@@ -65,13 +65,14 @@ const DOSE = {
   sets: row(5, 5, 5, 3, 5, 5, 5, 3, 5, 5, 5, 3),
   push: row(8, 9, 10, 8, 10, 11, 12, 8, 12, 13, 14, 8),
   rowSets: row(4, 4, 4, 3, 4, 4, 4, 3, 4, 4, 4, 3),
-  row: row(10, 11, 12, 10, 12, 13, 14, 10, 14, 15, 16, 10),
+  row: row(10, 11, 12, 10, 11, 12, 12, 10, 12, 12, 12, 10), // past 12 a side, move up a version
   pull: row(5, 5, 6, 4, 5, 6, 6, 4, 6, 6, 7, 4),
   squatSets: row(4, 4, 4, 3, 4, 4, 4, 3, 4, 4, 4, 3),
-  squat: row(8, 9, 10, 8, 9, 10, 11, 8, 10, 11, 12, 8),
+  squat: row(8, 9, 10, 8, 9, 10, 10, 8, 10, 10, 10, 8),
   snatch: row(10, 12, 14, 0, 15, 16, 18, 0, 20, 20, 20, 0), // minutes of 15 on, 15 off
-  density: row([8, 10], [8, 11], [8, 12], [5, 8], [8, 12], [8, 13], [8, 14], [5, 8], [10, 13], [10, 14], [10, 15], [5, 8]),
-  squats: row([6, 10], [6, 11], [6, 12], 0, [6, 12], [6, 13], [6, 14], 0, [6, 14], [6, 15], [6, 16], 0),
+  // Minutes, then reps to aim for in each 15 seconds of work.
+  push15: row([8, 6], [8, 6], [8, 7], [5, 5], [8, 7], [8, 7], [8, 8], [5, 5], [10, 7], [10, 7], [10, 8], [5, 5]),
+  squat15: row([6, 6], [6, 6], [6, 7], 0, [6, 7], [6, 7], [6, 8], 0, [6, 8], [6, 8], [6, 8], 0),
   rounds: row([4, 5], [4, 5], [4, 6], [3, 5], [4, 6], [4, 6], [4, 7], [3, 5], [4, 7], [4, 7], [4, 8], [3, 5]),
   easy: row(30, 30, 35, 30, 35, 35, 40, 30, 40, 40, 45, 30),
 };
@@ -81,38 +82,43 @@ const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 export const levelOf = (key, levels = {}) => clamp(Math.round(Number(levels[key]) || LADDERS[key].start), 1, LADDERS[key].levels.length);
 function laddered(key, levels) {
   const level = levelOf(key, levels), step = LADDERS[key].levels[level - 1];
-  return { ladder: key, level, name: step.name, how: step.how, add: step.add || 0 };
+  return { ladder: key, level, name: step.name, how: step.how, sec: step.sec, add: step.add || 0 };
 }
+
+// Length of one set on the clock, rounded to 5 seconds, with a little room to get into position.
+const setTime = (sec, reps, sides = 1) => Math.round((sec * reps * sides + 5 * sides) / 5) * 5;
+/** Seconds to rest and set up before the next move. */
+export const MOVE_GAP = 45;
 
 /** Build one session. ctx: { bench: { snatch10 }, levels: { push: 3 } } */
 export function buildSession(code, week, ctx = {}) {
   const w = clamp(Math.round(Number(week) || 1), 1, WEEKS), levels = ctx.levels || {}, items = [];
-  const add = (item) => items.push({ kb: 0, work: 30, rest: 90, cues: [], ...item });
+  const add = (item) => items.push({ kb: 0, work: 30, rest: 60, sides: 1, cues: [], ...item });
   const warm = (cues) => add({ name: 'Warm-up', sets: 1, target: '5 minutes', timer: { mode: 'single', pips: 1, seconds: 300, label: 'Warm-up' }, cues });
 
   const flow = (m) => add({ name: 'Easy shadow wrestling', how: 'Stance, level changes, sprawls and stand-ups at a relaxed pace. You should be able to talk.', sets: 1, target: `${m} minutes, easy`, timer: { mode: 'single', pips: 1, seconds: m * 60, label: 'Easy pace' }, cues: ['This is recovery, so stay loose', 'Walking is fine if you are tired'] });
 
   if (code === 'A') {
     warm(['Bell circles around your head, 8 each way', 'Hip hinges holding the bell, 10', 'Easy push-ups, 10', 'Bodyweight squats, 10']);
-    const push = laddered('push', levels), rows = laddered('row', levels), pull = laddered('pull', levels), squat = laddered('squat', levels), n = DOSE.sets(w);
-    add({ ...laddered('getup', levels), sets: DOSE.getup(w), target: '5 reps, switching arms', kb: 5, work: 165, rest: DOSE.getupRest(w), cues: ['Watch the bell until you are on your hand', 'Keep your wrist straight and your arm locked'] });
-    add({ ...push, sets: n, target: `${DOSE.push(w) + push.add} reps`, work: 50, cues: ['Body in one straight line', 'Stop the set if your hips sag'] });
-    add({ ...rows, sets: DOSE.rowSets(w), target: `${DOSE.row(w) + rows.add} per side`, kb: (DOSE.row(w) + rows.add) * 2, work: 110, rest: 60, cues: ['Lead with your elbow, not your hand', 'Do not twist to get the bell up'] });
-    add({ ...squat, sets: DOSE.squatSets(w), target: `${DOSE.squat(w) + squat.add} per leg`, work: 110, cues: ['Front heel stays down', 'Knee follows your toes'] });
-    add({ ...pull, optional: true, sets: 3, target: `${DOSE.pull(w) + pull.add} reps`, work: 25, cues: ['Only if you have a bar. Skipping these changes nothing', 'Keep one good rep in the tank'] });
+    const getup = laddered('getup', levels), push = laddered('push', levels), rows = laddered('row', levels), pull = laddered('pull', levels), squat = laddered('squat', levels), n = DOSE.sets(w), reps = { push: DOSE.push(w) + push.add, row: DOSE.row(w) + rows.add, squat: DOSE.squat(w) + squat.add, pull: DOSE.pull(w) + pull.add };
+    add({ ...getup, sets: DOSE.getup(w), target: '5 reps, switching arms', kb: 5, work: setTime(getup.sec, 5), rest: DOSE.getupRest(w), cues: ['Watch the bell until you are on your hand', 'Keep your wrist straight and your arm locked'] });
+    add({ ...push, sets: n, target: `${reps.push} reps`, work: setTime(push.sec, reps.push), cues: ['Body in one straight line', 'Stop the set if your hips sag'] });
+    add({ ...rows, sets: DOSE.rowSets(w), target: `${reps.row} per side`, kb: reps.row * 2, sides: 2, work: setTime(rows.sec, reps.row, 2), cues: ['Lead with your elbow, not your hand', 'Do not twist to get the bell up'] });
+    add({ ...squat, sets: DOSE.squatSets(w), target: `${reps.squat} per leg`, sides: 2, work: setTime(squat.sec, reps.squat, 2), cues: ['Front heel stays down', 'Knee follows your toes'] });
+    add({ ...pull, optional: true, sets: 3, target: `${reps.pull} reps`, work: setTime(pull.sec, reps.pull), rest: 90, cues: ['Only if you have a bar. Skipping these changes nothing', 'Keep one good rep in the tank'] });
   } else if (code === 'B') {
     warm(['Shadow wrestling, 2 minutes', 'Hip hinges holding the bell, 10', 'Snatches, 10 easy and 5 fast per arm']);
-    const minutes = DOSE.snatch(w), [m, reps] = DOSE.density(w);
+    const minutes = DOSE.snatch(w);
     if (minutes) {
       // Interval pace follows the last test: 25% faster than the 10-minute average.
       const per = clamp(Math.round((Number(ctx.bench?.[TEST.key]) || 180) / 10 * 1.25 / 4), 4, 7);
-      add({ name: 'Snatches', how: `15 seconds of work, 15 seconds of rest. Aim for ${per} snatches each time and switch arms every interval.`, sets: minutes, target: `${minutes} minutes, 15s on and 15s off`, pipName: 'Minute', kb: per * 2, timer: { mode: 'interval', pips: minutes, per }, cues: ['Punch through at the top so the bell lands softly', 'Loose grip on the way down saves your skin', 'If your form slips, do fewer reps and keep the clock running'] });
+      add({ name: 'Snatches', how: `15 seconds of work, 15 seconds of rest. Aim for ${per} snatches each time and switch arms every interval.`, sets: minutes, target: `${minutes} minutes, 15s on and 15s off`, pipName: 'Minute', kb: per * 2, timer: { mode: 'interval', pips: minutes, per, label: 'Snatch', arms: true }, cues: ['Punch through at the top so the bell lands softly', 'Loose grip on the way down saves your skin', 'If your form slips, do fewer reps and keep the clock running'] });
     } else {
       add({ name: TEST.name, test: TEST.key, how: 'Do as many snatches as you can in 10 minutes. Switch arms or put the bell down whenever you like.', sets: 10, target: '10 minutes, as many as you can', pipName: 'Minute', timer: { mode: 'minutes', pips: 10, label: 'Snatch', sub: 'Steady pace' }, cues: ['Start slower than you want to', 'Every rep stops overhead with a straight arm', 'Count out loud, then type your total below'] });
     }
-    add({ name: 'Push-ups every minute', how: `Do ${reps} push-ups at the start of every minute. The rest of the minute is your rest.`, sets: m, target: `${m} minutes, ${reps} every minute`, pipName: 'Minute', timer: { mode: 'minutes', pips: m, label: 'Push-ups', sub: `${reps} reps, then rest` }, cues: ['Chest to the floor every rep', 'If you miss the number, drop by 2 and keep going'] });
-    const squats = DOSE.squats(w);
-    if (squats) add({ name: 'Goblet squats every minute', how: `Hold the bell at your chest. Do ${squats[1]} squats at the start of every minute. The rest of the minute is your rest.`, sets: squats[0], target: `${squats[0]} minutes, ${squats[1]} every minute`, pipName: 'Minute', kb: squats[1], timer: { mode: 'minutes', pips: squats[0], label: 'Squats', sub: `${squats[1]} reps, then rest` }, cues: ['Heels down, chest up', 'If you miss the number, drop by 2 and keep going'] });
+    const steady = (name, label, [m, per], kb, how, cues) => add({ name, how: `15 seconds of work, 15 seconds of rest. Aim for about ${per} clean reps each time, at a pace you can hold to the end. ${how}`, sets: m, target: `${m} minutes, 15s on and 15s off`, pipName: 'Minute', kb: kb * per * 2, timer: { mode: 'interval', pips: m, per, label }, cues });
+    steady('Push-ups', 'Push-ups', DOSE.push15(w), 0, 'This is steady work, not a sprint.', ['Chest to the floor every rep', 'Form slipping? Go to your knees or put your hands on the chair, and stay with the clock']);
+    if (DOSE.squat15(w)) steady('Goblet squats', 'Squats', DOSE.squat15(w), 1, 'Hold the bell at your chest.', ['Heels down, chest up', 'Legs gone? Put the bell down and keep squatting']);
     else flow(10);
   } else if (code === 'C') {
     warm(['Shadow wrestling, 2 minutes', 'Snatches, 10 easy per arm', 'Slow sprawls, 5']);
@@ -124,32 +130,41 @@ export function buildSession(code, week, ctx = {}) {
     add({ name: 'Easy cardio', how: 'Run, bike, walk or skip rope. You should be able to speak in full sentences the whole time.', sets: 1, target: `${m} minutes`, timer: { mode: 'single', pips: 1, seconds: m * 60, label: 'Easy pace' }, cues: ['If you are breathing hard, slow down', 'An easy flow roll counts'] });
   }
   const main = items.filter((i) => !i.optional);
-  const seconds = main.reduce((t, it) => t + (it.timer ? blockSeconds(it) : it.sets * it.work + (it.sets - 1) * it.rest) + 30, 0);
+  const seconds = main.reduce((t, it, i) => t + blockSeconds(it) + (i ? MOVE_GAP : 10), 0);
   return { code, week: w, name: SESSIONS[code].name, intent: SESSIONS[code].intent, items, sets: main.reduce((t, i) => t + i.sets, 0), minutes: Math.round(seconds / 60) };
 }
 export const blockSeconds = (item) => segments(item).slice(1).reduce((t, s) => t + s.s, 0);
 
 /**
- * Turn a timed exercise into a flat list of segments. A segment with a `pip`
- * ticks that set off when it ends. `from` resumes at the first unfinished set.
+ * Turn an exercise into a flat list of segments for the clock. A segment with a
+ * `pip` ticks that set off when it ends. `set` says which set a segment belongs
+ * to, so a set that is already done can be passed over; a rest belongs to the
+ * set after it. `adj` marks segments whose length can be changed on the fly.
+ * `todo` lists the sets still to do, and `lead` is the time before the first.
  */
-export function segments(item, from = 0) {
-  const t = item.timer, out = [{ k: 'prep', s: 10, label: 'Get ready', sub: '' }];
-  for (let p = from; p < t.pips; p++) {
-    const last = p === t.pips - 1;
-    if (t.mode === 'interval') {
-      out.push({ k: 'work', s: 15, label: 'Snatch', sub: `${t.per} reps, right arm` }, { k: 'rest', s: 15, label: 'Rest', sub: 'Next: left arm' });
-      out.push({ k: 'work', s: 15, label: 'Snatch', sub: `${t.per} reps, left arm`, ...(last ? { pip: p } : {}) });
-      if (!last) out.push({ k: 'rest', s: 15, label: 'Rest', sub: 'Next: right arm', pip: p });
+export function segments(item, todo = Array.from({ length: item.sets }, (_, i) => i), lead = { s: 10, label: 'Get ready', sub: '' }) {
+  const t = item.timer, out = [{ k: 'prep', adj: true, ...lead }];
+  todo.forEach((p, n) => {
+    const last = n === todo.length - 1, next = todo[n + 1];
+    if (!t) {
+      const label = `Set ${p + 1} of ${item.sets}`, s = item.work / item.sides;
+      if (item.sides === 2) out.push({ k: 'work', s, label, sub: `${item.target}, first side`, set: p, adj: true, side: 1 });
+      out.push({ k: 'work', s, label, sub: item.sides === 2 ? `${item.target}, other side` : item.target, set: p, adj: true, pip: p });
+      if (!last) out.push({ k: 'rest', s: item.rest, label: 'Rest', sub: `Set ${next + 1} is next`, set: next, adj: true });
+    } else if (t.mode === 'interval') {
+      const arm = (side) => (t.arms ? `${t.per} reps, ${side} arm` : `About ${t.per} reps`), then = (side, minute) => (t.arms ? `Next: ${side} arm` : `Minute ${minute + 1} of ${t.pips}`);
+      out.push({ k: 'work', s: 15, label: t.label, sub: arm('right'), set: p }, { k: 'rest', s: 15, label: 'Rest', sub: then('left', p), set: p });
+      out.push({ k: 'work', s: 15, label: t.label, sub: arm('left'), set: p, ...(last ? { pip: p } : {}) });
+      if (!last) out.push({ k: 'rest', s: 15, label: 'Rest', sub: then('right', next), set: p, pip: p });
     } else if (t.mode === 'single') {
-      out.push({ k: 'work', s: t.seconds, label: t.label, sub: '', pip: p });
+      out.push({ k: 'work', s: t.seconds, label: t.label, sub: '', set: p, pip: p });
     } else if (t.mode === 'minutes') {
-      out.push({ k: 'work', s: 60, label: `${t.label}, minute ${p + 1} of ${t.pips}`, sub: t.sub, pip: p });
+      out.push({ k: 'work', s: 60, label: `${t.label}, minute ${p + 1} of ${t.pips}`, sub: t.sub, set: p, pip: p });
     } else {
-      out.push({ k: 'work', s: t.minutes * 60, label: `Round ${p + 1} of ${t.pips}`, sub: 'Keep moving', pip: p });
-      if (!last) out.push({ k: 'rest', s: t.rest, label: 'Rest', sub: `Round ${p + 2} is next` });
+      out.push({ k: 'work', s: t.minutes * 60, label: `Round ${p + 1} of ${t.pips}`, sub: 'Keep moving', set: p, pip: p });
+      if (!last) out.push({ k: 'rest', s: t.rest, label: 'Rest', sub: `Round ${next + 1} is next`, set: next, adj: true });
     }
-  }
+  });
   return out;
 }
 
@@ -171,6 +186,7 @@ export function weekNote(week) {
 }
 
 export const METHOD = `<details><summary>How the program works</summary><div class="body">
+<p><strong>The clock runs the whole session.</strong> Tap Start once. It times each set, ticks it off with a bell, times your rest and moves to the next exercise. Finished a set early? Tap Set done. Need longer? Tap +15s, and the sets after it get the same extra time.</p>
 <p><strong>Every session is at least 30 minutes,</strong> warm-up included.</p>
 <p><strong>Each week adds a little.</strong> The numbers go up for three weeks, then the fourth week is lighter and has a 10-minute snatch test. Your test score sets the snatch pace for the next weeks.</p>
 <p><strong>If a move gets easy,</strong> tap Harder version. If your form breaks, tap Easier version. The site remembers your choice.</p>
