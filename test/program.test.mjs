@@ -14,9 +14,9 @@ test("week 1 matches the agreed program", () => {
   const names = (c) => buildSession(c, 1).items.slice(1).map((i) => `${i.name}: ${i.sets} x ${i.target}`);
   assert.deepEqual(names("A"), ["Turkish get-up: 5 x 5 reps, switching arms", "Slow push-up, feet on a chair: 5 x 8 reps", "Slow one-arm row: 4 x 10 per side", "Split squat, back foot raised: 4 x 8 per leg", "Strict pull-up: 3 x 6 reps"]);
   assert.equal(blockSeconds(buildSession("B", 1).items[1]), 10 * 60 - 15);
-  assert.match(buildSession("B", 1).items[2].target, /8 minutes, 10 every minute/);
+  assert.match(buildSession("B", 1).items[2].target, /8 minutes, 15s on and 15s off/);
   assert.match(buildSession("C", 1).items[1].target, /4 rounds of 5 minutes/);
-  assert.match(buildSession("B", 1).items[3].target, /6 minutes, 10 every minute/);
+  assert.match(buildSession("B", 1).items[3].target, /6 minutes, 15s on and 15s off/);
 });
 
 test("every session is at least 30 minutes, and hard work drops in lighter weeks", () => {
@@ -45,10 +45,17 @@ test("every fourth week is lighter and has the snatch test", () => {
 });
 
 test("every timed block ticks each of its sets once, and can resume part way", () => {
-  every((s) => s.items.filter((i) => i.timer).forEach((it) => {
+  every((s) => s.items.forEach((it) => {
     assert.deepEqual(segments(it).filter((x) => x.pip !== undefined).map((x) => x.pip), Array.from({ length: it.sets }, (_, i) => i));
-    assert.deepEqual(segments(it, it.sets - 1).filter((x) => x.pip !== undefined).map((x) => x.pip), [it.sets - 1]);
+    assert.deepEqual(segments(it, [it.sets - 1]).filter((x) => x.pip !== undefined).map((x) => x.pip), [it.sets - 1]);
   }));
+});
+
+test("the clock runs sets of reps: both sides, rests between sets, none after the last", () => {
+  const row = buildSession("A", 1).items[3], list = segments(row);
+  assert.deepEqual(list.slice(1, 5).map((x) => [x.k, x.set, x.pip]), [["work", 0, undefined], ["work", 0, 0], ["rest", 1, undefined], ["work", 1, undefined]]);
+  assert.equal(list.at(-1).k, "work"); assert.equal(list.filter((x) => x.k === "rest").length, row.sets - 1);
+  assert.deepEqual(segments(row, [1, 3]).filter((x) => x.pip !== undefined).map((x) => x.pip), [1, 3]);
 });
 
 test("segmentAt finds the running segment and the end", () => {

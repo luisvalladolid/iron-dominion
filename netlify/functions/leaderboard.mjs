@@ -21,7 +21,7 @@ export default async (request) => {
     JOIN user_profiles up ON up.user_id = lps.user_id
     LEFT JOIN user_statistics us ON us.user_id = lps.user_id
     WHERE lps.metric_key = ${metric} AND lps.period_start = ${period.start}::date AND up.leaderboard_opt_in = TRUE
-  ) SELECT * FROM ranked WHERE (${search} = '' OR COALESCE(leaderboard_name, 'Dominion Athlete') ILIKE ${searchTerm} ESCAPE '\\') ORDER BY rank LIMIT 100`;
+  ) SELECT * FROM ranked WHERE (${search} = '' OR COALESCE(leaderboard_name, 'Agila Athlete') ILIKE ${searchTerm} ESCAPE '\\') ORDER BY rank LIMIT 100`;
   let current = null, challenges = [];
   if (user) {
     const [rankRows, preferenceRows, stats] = await Promise.all([

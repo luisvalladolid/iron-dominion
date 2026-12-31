@@ -1,8 +1,8 @@
 import { progressionForXp } from "./_gamification.mjs";
 
 export const LEADERBOARD_METRICS = Object.freeze({
-  weekly_xp: { label: "Weekly Dominion XP", period: "week", unit: "XP", definition: "Valid Dominion XP earned during the Monday–Sunday training week." },
-  monthly_xp: { label: "Monthly Dominion XP", period: "month", unit: "XP", definition: "Valid Dominion XP earned during the calendar month." },
+  weekly_xp: { label: "Weekly XP", period: "week", unit: "XP", definition: "Valid XP earned during the Monday–Sunday training week." },
+  monthly_xp: { label: "Monthly XP", period: "month", unit: "XP", definition: "Valid XP earned during the calendar month." },
   kettlebell_volume: { label: "Kettlebell volume", period: "week", unit: "kg", definition: "Logged kettlebell load × repetitions from eligible completed workouts." },
   bjj_rounds: { label: "BJJ rounds", period: "week", unit: "rounds", definition: "Completed timer rounds from eligible BJJ sessions; not competitive wins." },
   training_consistency: { label: "Training consistency", period: "week", unit: "days", definition: "Distinct local training days with an eligible completed session." },
@@ -38,7 +38,7 @@ export function publicAthlete(row) {
   const xp = Number(row.lifetime_xp || 0);
   // A real profile name is never a public fallback. Opted-in athletes may
   // choose a nickname; otherwise the board keeps them anonymous.
-  return { rank: row.rank, name: row.leaderboard_name || "Dominion Athlete", avatarUrl: row.leaderboard_show_avatar ? (row.identity_metadata?.avatar_url || null) : null, level: progressionForXp(xp).level, score: Number(row.score || 0) };
+  return { rank: row.rank, name: row.leaderboard_name || "Agila Athlete", avatarUrl: row.leaderboard_show_avatar ? (row.identity_metadata?.avatar_url || null) : null, level: progressionForXp(xp).level, score: Number(row.score || 0) };
 }
 
 export const CHALLENGES = Object.freeze([

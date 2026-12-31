@@ -9,7 +9,7 @@ export function buildDashboard({ user, workouts = [], bjjSessions = [], achievem
     })),
     ...bjjSessions.map((entry) => ({
       type: "bjj", date: entry.completed_at || entry.started_at,
-      minutes: number(entry.active_training_seconds) / 60, rounds: number(entry.rounds_completed), title: "Dominion Rounds",
+      minutes: number(entry.active_training_seconds) / 60, rounds: number(entry.rounds_completed), title: "Rounds",
     })),
   ].filter((entry) => entry.date && !Number.isNaN(new Date(entry.date).valueOf()));
   activities.sort((a, b) => new Date(b.date) - new Date(a.date));
