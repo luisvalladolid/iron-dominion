@@ -60,7 +60,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 .site-header{display:flex;align-items:center;gap:clamp(16px,3vw,40px);padding:20px 0}
 .brand{display:flex;align-items:center;gap:11px;font-stretch:118%;font-weight:700;font-size:16px;letter-spacing:-.01em;white-space:nowrap}
-.brand svg{width:30px;height:30px;color:var(--accent)}
+.brand svg{width:36px;height:36px;color:var(--accent)}
 .site-nav{display:flex;gap:4px}
 .site-nav a{padding:9px 13px;border-radius:9px;font-size:15px;font-weight:500;color:var(--ink-2);white-space:nowrap}
 .site-nav a:hover{color:var(--ink);background:var(--surface-2)}
