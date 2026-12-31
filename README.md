@@ -21,10 +21,20 @@ Then open `http://127.0.0.1:4173`.
 
 ## Training experience
 
-- Strength plans A–D, live set progress, focus mode, and adjustable rest timers.
+- One 12-week program for a single 10 kg kettlebell: Strength, Cardio, Combat and
+  an optional Easy day. Every fourth week is lighter and has a 10-minute snatch test.
+  The whole program lives in `program.mjs`; edit the `DOSE` table to change sets,
+  reps or minutes.
+- Easier and harder versions of each strength move, and one timer that runs rests,
+  intervals and rounds and ticks off sets by itself.
+- Light and dark themes on every page. The site follows the device until the
+  athlete picks one with the header button.
 - A phase-aware BJJ timer with round markers, presets, and full-screen controls.
 - A device logbook with session notes and CSV export.
 - Responsive command center and rankings, with reduced-motion support.
+
+Session codes must stay `A`–`D`. An older open tab ignores codes it does not know
+and then syncs, which would delete those sessions from the athlete's account.
 
 The redesign retains the existing workout-history storage format and account
 integrations. Interface checks can use isolated local fixtures without writing

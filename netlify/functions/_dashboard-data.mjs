@@ -5,7 +5,7 @@ export function buildDashboard({ user, workouts = [], bjjSessions = [], achievem
   const activities = [
     ...workouts.map((entry) => ({
       type: "kettlebell", date: entry.completedAt || entry.createdAt || entry.date,
-      minutes: number(entry.ms) / 60000, reps: number(entry.kettlebellReps), title: entry.day ? `Kettlebell · Day ${entry.day}` : "Kettlebell workout",
+      minutes: number(entry.ms) / 60000, reps: number(entry.kettlebellReps), title: entry.program >= 2 && entry.title ? `${entry.title} · Week ${number(entry.week)}` : entry.day ? `Kettlebell · Day ${entry.day}` : "Kettlebell workout",
     })),
     ...bjjSessions.map((entry) => ({
       type: "bjj", date: entry.completed_at || entry.started_at,
