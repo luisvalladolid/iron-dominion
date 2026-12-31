@@ -12,7 +12,7 @@ test("session codes stay A-D so older open tabs never drop and delete synced ses
 
 test("week 1 matches the agreed program", () => {
   const names = (c) => buildSession(c, 1).items.slice(1).map((i) => `${i.name}: ${i.sets} x ${i.target}`);
-  assert.deepEqual(names("A"), ["Slow get-up: 5 x 1 per side", "Slow push-up, feet on a chair: 5 x 8 reps", "Slow one-arm row: 4 x 10 per side", "Split squat, back foot raised: 4 x 8 per leg", "Strict pull-up: 3 x 6 reps"]);
+  assert.deepEqual(names("A"), ["Turkish get-up: 5 x 5 reps, switching arms", "Slow push-up, feet on a chair: 5 x 8 reps", "Slow one-arm row: 4 x 10 per side", "Split squat, back foot raised: 4 x 8 per leg", "Strict pull-up: 3 x 6 reps"]);
   assert.equal(blockSeconds(buildSession("B", 1).items[1]), 10 * 60 - 15);
   assert.match(buildSession("B", 1).items[2].target, /8 minutes, 10 every minute/);
   assert.match(buildSession("C", 1).items[1].target, /4 rounds of 5 minutes/);
@@ -20,7 +20,7 @@ test("week 1 matches the agreed program", () => {
 });
 
 test("every session is at least 30 minutes, and hard work drops in lighter weeks", () => {
-  every((s, c, w) => assert.ok(s.minutes >= 30 && s.minutes <= 60, `${c}${w} is ${s.minutes} minutes`));
+  every((s, c, w) => assert.ok(s.minutes >= 30 && s.minutes < 60, `${c}${w} is ${s.minutes} minutes`));
   const hard = (w) => { const { pips, minutes } = buildSession("C", w).items[1].timer; return pips * minutes; };
   for (const w of [4, 8, 12]) assert.ok(hard(w) < hard(w - 1) * 0.7);
 });
