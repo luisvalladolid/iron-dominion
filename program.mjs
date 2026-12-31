@@ -27,7 +27,7 @@ export const isTestWeek = (week) => TEST.weeks.includes(week);
 /** When the bell stops being hard, the position gets harder instead. */
 export const LADDERS = {
   getup: { start: 1, levels: [
-    { name: 'Slow get-up', how: 'Pause for 3 seconds at the elbow, hand, knee and standing. Come back down the same way.' },
+    { name: 'Turkish get-up', how: 'From the floor to standing and back down, smooth and controlled. Switch arms every rep, and start each set with the other arm.' },
     { name: 'Bottoms-up get-up to the hand', how: 'Hold the bell upside down. Go from the floor to sitting on a straight arm, pause, and come back.' },
     { name: 'Bottoms-up get-up', how: 'Hold the bell upside down all the way up and all the way down. If it tips, let it fall away from you.' },
   ] },
@@ -61,6 +61,7 @@ const row = (...v) => (week) => v[week - 1];
 const DOSE = {
   //         week 1   2   3   4*  5   6   7   8*  9  10  11  12*   (* lighter, with the test)
   getup: row(5, 5, 5, 3, 5, 5, 5, 3, 5, 5, 5, 3),
+  getupRest: row(60, 60, 45, 60, 45, 45, 30, 60, 30, 30, 30, 60), // same 5 x 5, less rest
   sets: row(5, 5, 5, 3, 5, 5, 5, 3, 5, 5, 5, 3),
   push: row(8, 9, 10, 8, 10, 11, 12, 8, 12, 13, 14, 8),
   rowSets: row(4, 4, 4, 3, 4, 4, 4, 3, 4, 4, 4, 3),
@@ -94,7 +95,7 @@ export function buildSession(code, week, ctx = {}) {
   if (code === 'A') {
     warm(['Bell circles around your head, 8 each way', 'Hip hinges holding the bell, 10', 'Easy push-ups, 10', 'Bodyweight squats, 10']);
     const push = laddered('push', levels), rows = laddered('row', levels), pull = laddered('pull', levels), squat = laddered('squat', levels), n = DOSE.sets(w);
-    add({ ...laddered('getup', levels), sets: DOSE.getup(w), target: '1 per side', kb: 2, work: 70, rest: 45, cues: ['Watch the bell until you are on your hand', 'Keep your wrist straight and your arm locked'] });
+    add({ ...laddered('getup', levels), sets: DOSE.getup(w), target: '5 reps, switching arms', kb: 5, work: 165, rest: DOSE.getupRest(w), cues: ['Watch the bell until you are on your hand', 'Keep your wrist straight and your arm locked'] });
     add({ ...push, sets: n, target: `${DOSE.push(w) + push.add} reps`, work: 50, cues: ['Body in one straight line', 'Stop the set if your hips sag'] });
     add({ ...rows, sets: DOSE.rowSets(w), target: `${DOSE.row(w) + rows.add} per side`, kb: (DOSE.row(w) + rows.add) * 2, work: 110, rest: 60, cues: ['Lead with your elbow, not your hand', 'Do not twist to get the bell up'] });
     add({ ...squat, sets: DOSE.squatSets(w), target: `${DOSE.squat(w) + squat.add} per leg`, work: 110, cues: ['Front heel stays down', 'Knee follows your toes'] });
